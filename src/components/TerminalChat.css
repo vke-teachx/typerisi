@@ -1,0 +1,215 @@
+/* Terminal container - full screen black background */
+.terminal-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+  overflow: hidden;
+}
+
+/* Terminal header with title and controls */
+.terminal-header {
+  background-color: #000000;
+  border-bottom: 2px solid #00ff00;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 40px;
+}
+
+.terminal-title {
+  color: #00ff00;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.control-button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #00ff00;
+  cursor: pointer;
+  position: relative;
+}
+
+.control-button.minimize {
+  background-color: #ffa500;
+}
+
+.control-button.maximize {
+  background-color: #00ff00;
+}
+
+.control-button.close {
+  background-color: #ff0000;
+}
+
+/* Terminal body - main content area */
+.terminal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #000000;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* Terminal output area */
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #00ff00 #000000;
+}
+
+.terminal-output::-webkit-scrollbar {
+  width: 8px;
+}
+
+.terminal-output::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+.terminal-output::-webkit-scrollbar-thumb {
+  background-color: #00ff00;
+  border-radius: 4px;
+}
+
+.output-line {
+  color: #00ff00;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+}
+
+/* Chat container styles */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  margin-bottom: 16px;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 16px;
+}
+
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message-timestamp {
+  color: #008800;
+  font-size: 12px;
+  margin-right: 8px;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.message-username {
+  color: #00ff00;
+  font-weight: bold;
+  margin-right: 8px;
+  min-width: fit-content;
+}
+
+.message-text {
+  color: #00ff00;
+  flex: 1;
+  word-wrap: break-word;
+}
+
+/* Terminal input area */
+.terminal-input-area {
+  border-top: 1px solid #00ff00;
+  padding-top: 8px;
+  margin-top: auto;
+}
+
+.input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prompt {
+  color: #00ff00;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  min-width: fit-content;
+}
+
+.terminal-input {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  color: #00ff00;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  outline: none;
+  padding: 4px 0;
+}
+
+.terminal-input::placeholder {
+  color: #008800;
+}
+
+.terminal-input:disabled {
+  color: #004400;
+  cursor: not-allowed;
+}
+
+/* Focus styles */
+.terminal-input:focus {
+  outline: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .terminal-header {
+    padding: 6px 12px;
+  }
+
+  .terminal-body {
+    padding: 12px;
+  }
+
+  .chat-message {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .message-timestamp {
+    margin-right: 0;
+    margin-bottom: 2px;
+    min-width: auto;
+  }
+
+  .message-username {
+    margin-right: 0;
+    margin-bottom: 2px;
+  }
+}
